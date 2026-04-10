@@ -15,18 +15,21 @@ public class CategoryController {
     @Autowired
     private CategoryRepository categoryRepository;
 
-    @GetMapping("category")
+    @GetMapping("categories")
     public List<Category> getCategory(){
         return categoryRepository.findAll();
     }
 
-    @DeleteMapping("category/{id}")
+    // TODO: categories/admin --> kuvatakse koik kategooriad
+    // categories --> kuvatakse vaid kategooriad, kellel on moni toode
+
+    @DeleteMapping("categories/{id}")
     public List<Category> deleteCategory(@PathVariable Long id){
         categoryRepository.deleteById(id); //kustutab
         return categoryRepository.findAll(); //siin on uuenenud seis
     }
 
-    @PostMapping("category")
+    @PostMapping("categories")
     public List<Category> addCategory(@RequestBody Category category){
         categoryRepository.save(category); //siin salvestab
         return categoryRepository.findAll(); //siin on uuenenud seis
